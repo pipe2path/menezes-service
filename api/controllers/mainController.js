@@ -25,7 +25,7 @@ exports.post_temperature_reading = function(req, res){
     let dateLocal = (new Date ((new Date((new Date(new Date())).toISOString() )).getTime() -
         ((new Date()).getTimezoneOffset()*60000))).toISOString().slice(0, 19).replace('T', ' ');
 
-    let sql =  "insert into dht_data (humidity, temperature, battery_voltage, battery_percentage, created_date) values ('" + humidity + "','" + temperature + "','" + batt_voltage + "','" + batt_percent + "','" + dateLocal + "')" ;   
+    let sql =  "insert into dht_data (humidity, temperature, batt_voltage, batt_percent, created_date) values ('" + humidity + "','" + temperature + "','" + batt_voltage + "','" + batt_percent + "','" + dateLocal + "')" ;   
     con.query(sql, function(err, result){    
         if(err) throw err;
         res.send({'msg': 'reading successfully posted'});
