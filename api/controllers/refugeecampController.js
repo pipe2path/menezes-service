@@ -26,14 +26,12 @@ const ONE_MEGABYTE = 1024 * 1024;
 const uploadOptions = { bufferSize: 4 * ONE_MEGABYTE, maxBuffers: 20 };
 
 const AZURE_STORAGE_ACCOUNT_NAME = 'refugeeimages';
-//const AZURE_STORAGE_ACCOUNT_ACCESS_KEY = 'secret-key'; // Replace with your actual access key
+const AZURE_STORAGE_ACCOUNT_ACCESS_KEY = process.env.AZURE_STORAGE_ACCOUNT_ACCESS_KEY;
 
-const AZURE_FACE_KEY = 'fbfb58b5f1174f87965c7bab99651eb7';
+const AZURE_FACE_KEY = process.env.AZURE_FACE_KEY;
 const AZURE_FACE_ENDPOINT = 'https://hackhumanityface.cognitiveservices.azure.com/';
 
 const sharedKeyCredential = new StorageSharedKeyCredential(
-    //process.env.AZURE_STORAGE_ACCOUNT_NAME,
-    //process.env.AZURE_STORAGE_ACCOUNT_ACCESS_KEY);
     AZURE_STORAGE_ACCOUNT_NAME,
     AZURE_STORAGE_ACCOUNT_ACCESS_KEY);
   const pipeline = newPipeline(sharedKeyCredential);
@@ -57,12 +55,9 @@ const person_group_id = uuid();
 
 exports.get_images = async function(req, res) {
     let camp_id = req.params.camp_id;
-    //const AZURE_STORAGE_CONNECTION_STRING = process.env.AZURE_STORAGE_CONNECTION_STRING;
-    //const AZURE_STORAGE_CONNECTION_STRING = 'connection-string';
     res.setHeader('Access-Control-Allow-Origin','*');
 
     // Create the BlobServiceClient object which will be used to create a container client
-    const blobServiceClient = BlobServiceClient.fromConnectionString(AZURE_STORAGE_CONNECTION_STRING);
     const containerName = 'image-container1';
 
     // Get a reference to a container
@@ -418,12 +413,9 @@ async function DetectFaceRecognize(url) {
 
 retrieve_images = async function() {
     //let camp_id = req.params.camp_id;
-    //const AZURE_STORAGE_CONNECTION_STRING = process.env.AZURE_STORAGE_CONNECTION_STRING;
-    //const AZURE_STORAGE_CONNECTION_STRING = 'connection-string';
     //res.setHeader('Access-Control-Allow-Origin','*');
 
     // Create the BlobServiceClient object which will be used to create a container client
-    const blobServiceClient = BlobServiceClient.fromConnectionString(AZURE_STORAGE_CONNECTION_STRING);
     const containerName = 'image-container1';
 
     // Get a reference to a container
