@@ -8,7 +8,7 @@ logger.level = 'debug';
 
 exports.get_temperature_reading = function(req, res){
     res.setHeader('Access-Control-Allow-Origin','*');
-    let sql = "select id, humidity, temperature, DATE_FORMAT(created_date, GET_FORMAT(DATETIME, 'USA')) as created_date from dht_data order by created_date desc limit 1";
+    let sql = "select id, humidity, temperature, battery_voltage, battery_percentage, DATE_FORMAT(created_date, GET_FORMAT(DATETIME, 'USA')) as created_date from dht_data order by created_date desc limit 1";
     con.query(sql, function(err, result){    
         if(err) throw err;      
         res.send(result[0]);
@@ -19,11 +19,13 @@ exports.post_temperature_reading = function(req, res){
     res.setHeader('Access-Control-Allow-Origin','*');
     const humidity = req.body.humidity;
     const temperature = req.body.temperature;
+    const batt_voltage = req.body.batteryVoltage;
+    const batt_percent = req.body.batteryPercentage;
 
     let dateLocal = (new Date ((new Date((new Date(new Date())).toISOString() )).getTime() -
         ((new Date()).getTimezoneOffset()*60000))).toISOString().slice(0, 19).replace('T', ' ');
 
-    let sql =  "insert into dht_data (humidity, temperature, created_date) values ('" + humidity + "','" + temperature + "','" + dateLocal + "')" ;   
+    let sql =  "insert into dht_data (humidity, temperature, battery_voltage, battery_percentage, created_date) values ('" + humidity + "','" + temperature + "','" + batt_voltage + "','" + batt_percent + "','" + dateLocal + "')" ;   
     con.query(sql, function(err, result){    
         if(err) throw err;
         res.send({'msg': 'reading successfully posted'});
