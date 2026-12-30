@@ -8,7 +8,7 @@ logger.level = 'debug';
 
 exports.get_temperature_reading = function(req, res){
     res.setHeader('Access-Control-Allow-Origin','*');
-    let sql = "select id, humidity, temperature, battery_voltage, battery_percentage, DATE_FORMAT(created_date, GET_FORMAT(DATETIME, 'USA')) as created_date from dht_data order by created_date desc limit 1";
+    let sql = "select id, humidity, temperature, batt_voltage, batt_percent, DATE_FORMAT(created_date, GET_FORMAT(DATETIME, 'USA')) as created_date from dht_data order by created_date desc limit 1";
     con.query(sql, function(err, result){    
         if(err) throw err;      
         res.send(result[0]);
